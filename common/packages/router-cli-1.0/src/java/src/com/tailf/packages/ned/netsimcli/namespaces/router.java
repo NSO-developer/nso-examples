@@ -116,10 +116,10 @@ public class router extends ConfNamespace {
     public static final String _domain_ = "domain";
     public static final int    _ntp = 2125290123;
     public static final String _ntp_ = "ntp";
-    public static final int    _broadcast = 1767430821;
-    public static final String _broadcast_ = "broadcast";
     public static final int    _iburst = 1462625859;
     public static final String _iburst_ = "iburst";
+    public static final int    _broadcast = 1767430821;
+    public static final String _broadcast_ = "broadcast";
     public static final int    _jitter = 965990611;
     public static final String _jitter_ = "jitter";
     public static final int    _prefix_length = 524393771;

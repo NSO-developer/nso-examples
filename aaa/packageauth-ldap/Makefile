@@ -16,10 +16,10 @@ packages/cisco-nso-ldap-auth: packages
 
 pyvenv:
 	python3 -m venv $@
-	$@/bin/pip $(PIP_OPTS) install pip --upgrade
+	env -u LD_LIBRARY_PATH $@/bin/pip $(PIP_OPTS) install pip --upgrade
 
 cisco-nso-ldap-auth-deps: pyvenv
-	$</bin/pip $(PIP_OPTS) install -r $(PKG_DIR)/requirements.txt
+	env -u LD_LIBRARY_PATH $</bin/pip $(PIP_OPTS) install -r $(PKG_DIR)/requirements.txt
 	touch $@
 
 .PHONY: build-container
