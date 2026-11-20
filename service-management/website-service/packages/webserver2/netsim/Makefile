@@ -1,4 +1,5 @@
 include $(NCS_DIR)/src/ncs/build/include.netsim.mk
+include $(NCS_DIR)/src/ncs/build/include.netsim-fxs.mk
 
 ## If you need additional init xml files, put them in
 ## the current directory, and they will be picked up here.
@@ -6,8 +7,8 @@ include $(NCS_DIR)/src/ncs/build/include.netsim.mk
 XML = $(wildcard *.xml)
 XML += $(NCS_DIR)/netsim/confd/var/confd/cdb/aaa_init.xml
 
-EXTRA_FILES = confd.conf.netsim \
-        interface_stats notifier_builtin_replay_store
+BINARIES := interface_stats notifier_builtin_replay_store
+EXTRA_FILES := confd.conf.netsim $(BINARIES)
 
 YANG = $(wildcard ../src/yang/*.yang ../src/yang-deviation/*.yang)
 SUBMODULES          = $(shell grep -l belongs-to ../src/yang/*.yang \
@@ -22,30 +23,24 @@ YANG_MODULES = $(filter-out \
 FXS0 = $(YANG_MODULES:../src/yang/%.yang=%.fxs)
 FXS  = $(FXS0:../src/yang-deviation/%.yang=%.fxs)
 
-FLAGS = --yangpath ../src/yang
+EXTRA_LINK_FLAGS := --yangpath ../src/yang
 
-all:
+all: $(FXS) interfaces.h $(BINARIES)
 	@echo fxs: $(FXS)
-	$(MAKE) $(FXS) interfaces.h \
-	interface_stats notifier_builtin_replay_store
 
 webserver.fxs: ../src/yang-deviation/webserver.yang $(DEVIATION_MODULE)
-	$(CONFDC) $(FLAGS)                                    \
+	$(CONFDC) $(EXTRA_LINK_FLAGS)                                    \
 	    --deviation $(DEVIATION_MODULE)                   \
 	    -c -o $@ ../src/yang-deviation/webserver.yang
 
-%.fxs:  ../src/yang/%.yang
-	$(CONFDC) $(FLAGS) \
-          `ls ../src/yang/$*-ann.yang  > /dev/null 2>&1 && \
-              echo "-a ../src/yang/$*-ann.yang"` \
-          -c -o $@  $<
-
 interfaces.h:	interfaces@2009-12-06.fxs
 	$(CONFDC) --emit-h $@  $<
-interface_stats: interface_stats.o
-	$(CC) interface_stats.o $(LIBS) $(CFLAGS) -o $@
-notifier_builtin_replay_store: notif.h notifier_builtin_replay_store.o
-	$(CC) notifier_builtin_replay_store.o $(LIBS) $(CFLAGS) -o $@
+
+interface_stats.o: interfaces.h
+notifier_builtin_replay_store.o: notif.h
+
+$(BINARIES): %: %.o
+	$(CC) $< $(LIBS) $(CFLAGS) -o $@
 
 
 # Invoked by netsim, who will sed substitute the %var% PORT variables
@@ -61,7 +56,9 @@ notifier_builtin_replay_store: notif.h notifier_builtin_replay_store.o
 
 install:
 	@if [ -z "$${DEST_DIR}" ]; then echo "No DEST_DIR  var"; exit 1; fi
-	@if [ ! -d "$${DEST_DIR}" ]; then "echo No DEST_DIR"; exit 1; fi
+	@if [ ! -d "$${DEST_DIR}" ]; then echo "No DEST_DIR: $${DEST_DIR}"; \
+		exit 1; \
+	fi
 	mkdir -p $${DEST_DIR}/cdb 2>/dev/null || true
 	mkdir -p $${DEST_DIR}/logs 2>/dev/null || true
 	cp -f $(XML) $${DEST_DIR}/cdb

@@ -52,6 +52,7 @@
     &lt;/md:SPSSODescriptor&gt;
 &lt;/md:EntityDescriptor&gt;</metadata>
       <signature-algorithm>rsa-sha256</signature-algorithm>
+      <max-assertion-lifetime>900</max-assertion-lifetime>
       <private-key-encryption>$0$@SP_PRIVKEY@</private-key-encryption>
       <private-key-signing>$0$@SP_PRIVKEY@</private-key-signing>
     </service-provider>

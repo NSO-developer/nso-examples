@@ -20,6 +20,7 @@ import _ncs
 import _ncs.events as events
 import event_notifications
 import ncs
+import requests
 
 
 RED = "\033[0;31m"
@@ -171,6 +172,7 @@ def all_events_mask():
             events.NOTIF_NETCONF |
             events.NOTIF_JSONRPC |
             events.NOTIF_WEBUI |
+            events.NOTIF_RESTCONF |
             events.NOTIF_TAKEOVER_SYSLOG |
             events.NOTIF_SNMPA |
             events.NOTIF_USER_SESSION |
@@ -291,7 +293,7 @@ module dummy-service {
     ssh_dir = Path("nso-rundir/netsim/d/d1/ssh")
     for key in ssh_dir.glob("ssh_host_*"):
         key.unlink()
-    run(["ssh-keygen", "-m", "PEM", "-t", "ed25519", "-N", "",
+    run(["ssh-keygen", "-t", "ed25519", "-N", "",
          "-f", "ssh_host_ed25519_key"], cwd=ssh_dir)
 
 
@@ -364,7 +366,9 @@ def generate_first_notifications(listener):
 
 
 def get_dummy_service_config():
-    print_header(PURPLE, "Get the dummy service config using Python MAAPI")
+    print_header(PURPLE,
+                 "Get the dummy service config using Python MAAPI and "
+                 "RESTCONF")
     pause()
     with ncs.maapi.single_read_trans(
             "admin", "python",
@@ -374,6 +378,10 @@ def get_dummy_service_config():
         for service in services:
             print(f"dummy-service {service.device}")
             print(f" dummy {service.dummy}")
+    response = requests.get(
+        "http://localhost:8080/restconf/data/dummy-service:dummy-service"
+        "?content=config", auth=("admin", "admin"))
+    print(response.text)
 
 
 def ncs_conf_tool_to_tmp(args):

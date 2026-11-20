@@ -16,8 +16,8 @@ ncs-run/.ready: aaa.conf pyvenv/.ready
 
 pyvenv/.ready:
 	python3 -m venv pyvenv
-	pyvenv/bin/pip $(PIP_OPTS) install pip --upgrade
-	pyvenv/bin/pip $(PIP_OPTS) install -r $(PKG_DIR)/requirements.txt
+	pyvenv/bin/pip install $(PIP_OPTS) --progress-bar off --disable-pip-version-check pip --upgrade
+	pyvenv/bin/pip install $(PIP_OPTS) --progress-bar off --disable-pip-version-check -r $(PKG_DIR)/requirements.txt
 	@touch $@
 
 cisco-nso-saml2-auth.xml:

@@ -67,7 +67,7 @@ public class l3vpnSrvNodeRFS {
 
 
                 NavuNode dstVpn = device.container("config").
-                    namespace("l3vpn").container("vpn").
+                    prefix("l3vpn").container("vpn").
                     list("l3vpn").
                     sharedCreate(serviceName);
                 ConfPath dst = dstVpn.getConfPath();
@@ -108,7 +108,7 @@ public class l3vpnSrvNodeRFS {
 
 
                 NavuNode dstCont = device.container("config").
-                    namespace("l3vpn").container(strType);
+                    prefix("l3vpn").container(strType);
                 ConfPath dst = dstCont.getConfPath();
                 ConfPath src = service.getConfPath();
                 maapi.copyTree(tHandle, true, src, dst);

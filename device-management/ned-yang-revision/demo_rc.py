@@ -42,7 +42,7 @@ LINK_DATA["name"] = "t2"
 LINK_DATA["unit"] = "17"
 LINK_DATA["vlan-id"] = "1"
 LINK_DATA["endpoints"] = [EP_DATA]
-INPUT_DATA = {"link:link": [LINK_DATA]}
+INPUT_DATA = {"data": {"link:link": [LINK_DATA]}}
 
 PATH = '/data?dry-run=cli'
 print(f"{BOLD}PATCH " + BASE_URL + PATH + f"{ENDC}")

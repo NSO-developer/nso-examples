@@ -175,8 +175,9 @@ public class KickerServiceRFS {
 
                 NavuList ifList = dev.container("config").
                     namespace("http://example.com/router").container("sys").
-                    namespace("ex").
-                    container("interfaces").list("serial");
+                    container("interfaces").
+                    namespace("http://example.com/example-serial").
+                    list("serial");
 
                 // Set the accounting leaf in the ppp interface on the
                 // router

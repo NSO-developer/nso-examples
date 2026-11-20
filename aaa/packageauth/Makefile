@@ -17,8 +17,8 @@ jwt: pyvenv/.ready
 
 pyvenv/.ready:
 	python3 -m venv pyvenv
-	pyvenv/bin/pip $(PIP_OPTS) install pip --upgrade
-	pyvenv/bin/pip $(PIP_OPTS) install -r requirements.txt
+	pyvenv/bin/pip install $(PIP_OPTS) pip --upgrade
+	pyvenv/bin/pip install $(PIP_OPTS) -r requirements.txt
 	@touch $@
 
 start:

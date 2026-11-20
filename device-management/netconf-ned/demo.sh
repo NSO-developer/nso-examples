@@ -75,6 +75,11 @@ cat dev-yang/ietf-hardware.yang | grep import
 printf "\n${PURPLE}###### Two of the imported YANG models are shipped with NSO\n${NC}"
 find ${NCS_DIR} \( -name "ietf-inet-types.yang" -o -name "ietf-yang-types.yang" -o -name "iana-hardware.yang" \)
 
+printf "\n${PURPLE}###### Copy the required NSO built-in YANG models"
+printf " into the NED\n${NC}"
+cp "${NCS_DIR}/src/ncs/builtin_yang/ietf-inet-types.yang" dev-yang/
+cp "${NCS_DIR}/src/ncs/builtin_yang/ietf-yang-types.yang" dev-yang/
+
 printf "\n${PURPLE}###### Use the netconf-console NETCONF <get-schema> operation to get the ${GREEN}iana-hardware.yang${PURPLE} model\n${NC}"
 netconf-console --port=$DEVICE_NETCONF_PORT --get-schema=iana-hardware > dev-yang/iana-hardware.yang
 

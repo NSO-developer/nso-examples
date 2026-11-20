@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<ncs-package xmlns="http://tail-f.com/ns/ncs-packages">
+  <name>cisco-iosxr-srdemo-xrd</name>
+  <package-version>1.0</package-version>
+  <description>CLI NED package for cisco-iosxr-srdemo-xrd</description>
+  <ncs-min-version>6.0</ncs-min-version>
+
+  <component>
+    <name>cisco-iosxr-srdemo-xrd-ned</name>
+    <ned>
+      <cli>
+        <ned-id>replaced by build</ned-id>
+        <java-class-name>com.tailf.packages.ned.srdemo.xrd.CliNed</java-class-name>
+      </cli>
+      <device>
+        <vendor>Cisco</vendor>
+        <product-family>Cisco XRd 24.4</product-family>
+        <operating-system>IOS-XR</operating-system>
+      </device>
+    </ned>
+  </component>
+</ncs-package>

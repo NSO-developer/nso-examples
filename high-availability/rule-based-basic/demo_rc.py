@@ -8,14 +8,13 @@ See the README file for more information
 """
 import subprocess
 import json
-import argparse
 import time
 import os
 import requests
 
 USAGE_STR = """Example of a basic high availability setup with one primary
 and one secondary node.
-On most Linux distributions the above default IP addresses are configured for
+On most Linux distributions the 127.0.0.0/8 IP addresses are configured for
 the loopback interface by default. On MacOS the two unique IP addresses can be
 created using for example the ip or ifconfig command:
 
@@ -28,7 +27,7 @@ created using for example the ip or ifconfig command:
         $ sudo ifconfig lo0 -alias 127.0.2.1"""
 
 
-def ha_demo(ip1, ip2):
+def ha_demo():
     """Run the demo"""
     auth = ('admin', 'admin')
     node1_url = 'http://localhost:8081/restconf'
@@ -45,12 +44,9 @@ def ha_demo(ip1, ip2):
 
     print(f"\n{okblue}##### Reset, setup, start node 1 & 2, and enable HA"
           f" assuming start-up settings\n{endc}")
-    my_env = os.environ.copy()
-    my_env['NSO_IP1'] = ip1
-    my_env['NSO_IP2'] = ip2
     subprocess.run(['make', 'stop', 'clean', 'all', 'start'], check=True,
                    stderr=subprocess.PIPE, stdout=subprocess.PIPE,
-                   env=my_env, encoding='utf-8')
+                   encoding='utf-8')
 
     print(f"\n{okblue}##### Initial high-availability config for both"
           f" nodes\n{endc}")
@@ -68,7 +64,7 @@ def ha_demo(ip1, ip2):
     dummy_data["dummy"] = "1.2.3.4"
     dummies_data = {}
     dummies_data["dummy"] = [dummy_data]
-    input_data = {"dummy:dummies": dummies_data}
+    input_data = {"data": {"dummy:dummies": dummies_data}}
 
     path = '/data'
     print(f"{bold}PATCH " + node1_url + path + f"{endc}")
@@ -206,12 +202,4 @@ def ha_demo(ip1, ip2):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(
-        description=USAGE_STR,
-    )
-    parser.add_argument('-a', '--ip1', nargs=1, type=str, default="127.0.1.1",
-                        help='IP address for node 1')
-    parser.add_argument('-b', '--ip2', nargs=1, type=str, default="127.0.2.1",
-                        help='IP address for node 2')
-    args = parser.parse_args()
-    ha_demo("".join(args.ip1), "".join(args.ip2))
+    ha_demo()

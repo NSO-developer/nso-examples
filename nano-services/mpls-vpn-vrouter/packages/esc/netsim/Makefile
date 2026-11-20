@@ -1,4 +1,5 @@
 include $(NCS_DIR)/src/ncs/build/include.netsim.mk
+include $(NCS_DIR)/src/ncs/build/include.netsim-fxs.mk
 
 XML = $(NCS_DIR)/netsim/confd/var/confd/cdb/aaa_init.xml
 
@@ -12,27 +13,15 @@ YANG_MODULES = $(filter-out $(SUBMODULES) $(ANNOTATION_MODULES),$(YANG))
 
 FXS = $(YANG_MODULES:../src/yang/%.yang=%.fxs)
 
-FLAGS = --yangpath ../src/yang
+EXTRA_LINK_FLAGS = --yangpath ../src/yang
 
-all:
-	$(CONFDC) --emit-hrl esc_types.hrl ../load-dir/esc_types.fxs
-	$(MAKE) $(FXS) escnotif.beam
+all: $(FXS) escnotif.beam
 
-
-
-
-%.fxs:  ../src/yang/%.yang
-	$(CONFDC) $(FLAGS) \
-          `ls ../src/yang/$*-ann.yang  > /dev/null 2>&1 && \
-              echo "-a ../src/yang/$*-ann.yang"` \
-          -c -o $@  $<
-
-
-escnotif.beam:	escnotif.erl
-
-escnotif.beam:
+escnotif.beam: escnotif.erl esc_types.hrl
 	$(ERLC) -I $(NCS_DIR)/erlang/econfd/include escnotif.erl
 
+esc_types.hrl:
+	$(CONFDC) --emit-hrl esc_types.hrl ../load-dir/esc_types.fxs
 
 # Invoked by netsim, who will sed substitute the %var% PORT variables
 # in the confd.conf.netsim file
@@ -47,7 +36,9 @@ escnotif.beam:
 
 install:
 	@if [ -z "$${DEST_DIR}" ]; then echo "No DEST_DIR  var"; exit 1; fi
-	@if [ ! -d "$${DEST_DIR}" ]; then "echo No DEST_DIR"; exit 1; fi
+	@if [ ! -d "$${DEST_DIR}" ]; then echo "No DEST_DIR: $${DEST_DIR}"; \
+		exit 1; \
+	fi
 	mkdir $${DEST_DIR}/cdb 2>/dev/null || true
 	mkdir $${DEST_DIR}/logs 2>/dev/null || true
 	for i in $(XML); do \

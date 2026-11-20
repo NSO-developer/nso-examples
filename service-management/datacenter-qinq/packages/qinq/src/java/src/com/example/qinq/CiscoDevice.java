@@ -28,7 +28,7 @@ public class CiscoDevice extends Device{
 
        NavuList interfaceList = deviceContainer.
            container("config").
-           namespace("ios").container("interface").
+           prefix("ios").container("interface").
            list(custIntName);
 
        return this.getInstanceIfExists(interfaceList, custIntKey,
@@ -39,7 +39,7 @@ public class CiscoDevice extends Device{
 
        deviceContainer.
            container("config").
-           namespace("ios").container("vlan").
+           prefix("ios").container("vlan").
            list("vlan-list").sharedCreate(sVLAN.valueAsString());
    }
 

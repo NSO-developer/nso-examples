@@ -100,7 +100,7 @@ print(r.text)
 DNS_DATA = {}
 DNS_DATA["name"] = "test"
 DNS_DATA["dns-server"] = "192.0.2.1"
-INPUT_DATA = {"dns-config:dns-config": [DNS_DATA]}
+INPUT_DATA = {"data": {"dns-config:dns-config": [DNS_DATA]}}
 
 PATH = '/data?dry-run'
 print(f"{BOLD}PATCH " + BASE_URL + PATH + f"{ENDC}")
@@ -225,7 +225,7 @@ print(r.text)
 DNS_DATA = {}
 DNS_DATA["name"] = "dns-for-ex2"
 DNS_DATA["device"] = "ex2"
-INPUT_DATA = {"dns-config:dns-config": [DNS_DATA]}
+INPUT_DATA = {"data": {"dns-config:dns-config": [DNS_DATA]}}
 
 PATH = '/data?dry-run'
 print(f"{BOLD}PATCH " + BASE_URL + PATH + f"{ENDC}")

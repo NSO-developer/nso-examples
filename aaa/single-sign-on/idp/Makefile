@@ -27,8 +27,8 @@ flask_saml2/.ready:
 
 pyvenv/.ready:
 	python3 -m venv pyvenv
-	pyvenv/bin/pip $(PIP_OPTS) install pip --upgrade
-	pyvenv/bin/pip $(PIP_OPTS) install -r requirements.txt
+	pyvenv/bin/pip install $(PIP_OPTS) --progress-bar off --disable-pip-version-check pip --upgrade
+	pyvenv/bin/pip install $(PIP_OPTS) --progress-bar off --disable-pip-version-check -r requirements.txt
 	@touch $@
 
 start: .ready

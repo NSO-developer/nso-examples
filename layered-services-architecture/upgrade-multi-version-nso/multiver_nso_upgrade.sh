@@ -108,7 +108,8 @@ set -e
 
 printf "\n${PURPLE}##### Get a copy of the $OLD_VERSION $ORIGINAL_EXAMPLE_DIR\n${NC}"
 rm -rf lsa-multi-version-deployment packages
-cp -r $ORIGINAL_EXAMPLE_DIR .
+# Keep the copied example self-contained when its YANG files are symlinks.
+cp -rL $ORIGINAL_EXAMPLE_DIR .
 
 if version_lt $OLD_VERSION "6.4"; then
     cp -r $ORIGINAL_EXAMPLE_DIR/../packages .

@@ -275,6 +275,17 @@ def ha_upgrade_demo(ip1, ip2, ip3, olddir, newdir):
               f" node 1...{endc}")
         time.sleep(1)
 
+    for node_url in (node2_url, node3_url):
+        while True:
+            path = '/data/tailf-ncs:high-availability/status/mode'
+            print(f"{bold}GET " + node_url + path + f"{endc}")
+            r = session.get(node_url + path, headers=headers)
+            if "secondary" in r.text:
+                break
+            print(f"{header}#### Waiting for a node to assume secondary"
+                  f" role...{endc}")
+            time.sleep(1)
+
     for i in range(1, 4):
         path = '/data/tailf-ncs:high-availability?content=nonconfig'
         if i == 1:

@@ -55,7 +55,7 @@ def setup_tracing():
     D_DATA["filter"] = {"context": "rest"}
     T_DATA = {}
     T_DATA["trace"] = [D_DATA]
-    INPUT_DATA = {"tailf-progress:progress": T_DATA}
+    INPUT_DATA = {"data": {"tailf-progress:progress": T_DATA}}
 
     PATH = '/data?unhide=debug'
     print(f"{BOLD}PATCH " + BASE_URL + PATH + f"{ENDC}")
@@ -74,7 +74,7 @@ def disable_tracing():
     D_DATA["enabled"] = False
     T_DATA = {}
     T_DATA["trace"] = [D_DATA]
-    INPUT_DATA = {"tailf-progress:progress": T_DATA}
+    INPUT_DATA = {"data": {"tailf-progress:progress": T_DATA}}
 
     PATH = '/data?unhide=debug'
     print(f"{BOLD}PATCH " + BASE_URL + PATH + f"{ENDC}")

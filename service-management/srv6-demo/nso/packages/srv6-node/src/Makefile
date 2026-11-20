@@ -13,12 +13,12 @@ YANGPATH += ../../core-network/src/yang
 NCSCPATH   = $(YANGPATH:%=--yangpath %)
 YANGERPATH = $(YANGPATH:%=--path %)
 
-fxs: $(DIRS) $(FXS)
+fxs: $(FXS)
 
 $(DIRS):
 	mkdir -p $@
 
-../load-dir/%.fxs: yang/%.yang
+../load-dir/%.fxs: yang/%.yang | $(DIRS)
 	$(NCSC)  `ls $*-ann.yang  > /dev/null 2>&1 && echo "-a $*-ann.yang"` \
 		--fail-on-warnings --use-description \
 		$(NCSCPATH) \

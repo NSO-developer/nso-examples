@@ -133,6 +133,13 @@ show running-config inerts | nomore
 show packages package dummy package-version | notab | nomore
 EOF
 
+for NODE in "$NODE2" "$NODE3"; do
+    while [[ $(env $NODE ncs_cmd -o -c 'mrtrans; mget "/high-availability/status/mode"') != "secondary" ]]; do
+        printf "${RED}#### Waiting for a node to assume secondary role...\n${NC}"
+        sleep 1
+    done
+done
+
 env $NODE2 ncs_cli --cwd nso-node2 -n -u admin -C << EOF
 show high-availability | notab | nomore
 show running-config dummies | nomore

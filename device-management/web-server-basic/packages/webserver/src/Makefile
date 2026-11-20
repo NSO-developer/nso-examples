@@ -6,7 +6,7 @@ all: fxs javac
 include $(NCS_DIR)/src/ncs/build/include.ncs.mk
 
 JAVA_PACKAGE = com.example.websiteservice.webserver
-JDIR = $(shell echo $(JAVA_PACKAGE) | sed 's/\./\//g')
+JDIR := $(shell echo $(JAVA_PACKAGE) | sed 's/\./\//g')
 
 NS  = namespaces
 
@@ -21,7 +21,7 @@ FXS = $(NOREVSRC:yang/%.yang=ncsc-out/modules/fxs/%.fxs)
 FXS += ncsc-out/modules/fxs/interfaces.fxs
 DIRS = ncsc-out ../load-dir ../shared-jar ../private-jar \
        java/src java/src/$(JDIR)/$(NS)
-NED_ID_ARG = $(shell [ -x ${NCS_DIR}/support/ned-ncs-ned-id-arg ] && \
+NED_ID_ARG := $(shell [ -x ${NCS_DIR}/support/ned-ncs-ned-id-arg ] && \
                ${NCS_DIR}/support/ned-ncs-ned-id-arg package-meta-data.xml.in)
 
 ## We choose to do the revision compilation of the interfaces module
@@ -29,25 +29,18 @@ NED_ID_ARG = $(shell [ -x ${NCS_DIR}/support/ned-ncs-ned-id-arg ] && \
 
 IFREVS = yang/interfaces@2006-11-05.yang yang/interfaces@2009-12-06.yang
 
-fxs: $(DIRS) ../package-meta-data.xml $(FXS)
+# Only the target for package-meta-data.xml is reused from this include for now
+# and the target for $(DIRS)
+NCS_PKG_NO_BUNDLE := true
+include $(NCS_DIR)/src/ncs/build/include.ncs-pkg.mk
+
+fxs: $(FXS)
 .PHONY: fxs
 
-$(DIRS):
-	mkdir -p $@
-
-../package-meta-data.xml: package-meta-data.xml.in
-	rm -rf $@
-	if [ -x ${NCS_DIR}/support/ned-make-package-meta-data ]; then \
-	    ${NCS_DIR}/support/ned-make-package-meta-data $<;         \
-	else                                                          \
-	    cp $< $@;                                                 \
-	fi
-	chmod -w $@
-
 ## a module with two different revisions
-ncsc-out/modules/fxs/interfaces.fxs:	$(IFREVS)
+ncsc-out/modules/fxs/interfaces.fxs:	$(IFREVS) | $(DIRS)
 	set -e;                                   \
-	for target in $^; do                      \
+	for target in $(IFREVS); do               \
 	    $(NCSC) --ncs-compile-module $$target \
 	    --ncs-device-dir ncsc-out             \
 	    --ncs-device-type netconf             \
@@ -56,21 +49,10 @@ ncsc-out/modules/fxs/interfaces.fxs:	$(IFREVS)
 	cp $@ ../load-dir
 	$(NCSC) $(JFLAGS)/interfaces.java $@
 
-ncsc-out/modules/fxs/%.fxs:	yang/%.yang
+ncsc-out/modules/fxs/%.fxs:	yang/%.yang | $(DIRS)
 	$(NCSC) --ncs-compile-module $<      \
 	        --ncs-device-dir ncsc-out    \
 	        --ncs-device-type netconf    \
 	        $(NED_ID_ARG) &&             \
 	cp $@ ../load-dir; \
 	$(NCSC) $(JFLAGS)/$*.java $@
-
-javac:
-	cd java && ant -q all
-.PHONY: javac
-
-clean:
-	rm -rf $(DIRS)
-	rm -rf ../package-meta-data.xml
-	cd java && ant -q clean || true
-	$(MAKE) -C ../netsim clean
-.PHONY: clean

@@ -25,7 +25,7 @@ public class Pica8Device extends Device {
 
         NavuContainer confCont = deviceContainer.
                     container("config");
-        NavuContainer intCont = confCont.namespace("p8").container("interface");
+        NavuContainer intCont = confCont.prefix("p8").container("interface");
 
         NavuList interfaceList =
                 intCont.list(listName);
@@ -37,7 +37,7 @@ public class Pica8Device extends Device {
     private void configureVLAN(NavuLeaf sVLAN) throws ConfException {
         deviceContainer.
             container("config").
-            namespace("p8").container("vlans").
+            prefix("p8").container("vlans").
             list("vlan-id").sharedCreate(sVLAN.valueAsString());
     }
 

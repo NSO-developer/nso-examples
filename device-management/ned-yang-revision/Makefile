@@ -16,6 +16,8 @@ all:
 	mkdir nc-ned
 	cp nc-ned-yang/example-serial@2020-02-27.yang nc-ned
 	cp nc-ned-yang/router@2020-02-27.yang nc-ned
+	cp nc-ned-yang/ietf-*.yang nc-ned
+	cp nc-ned-yang/tailf-*.yang nc-ned
 	ncs-make-package --verbose --no-java --no-python --no-test --dest packages/router --package-version 1.0 --netconf-ned nc-ned router
 	rm -rf nc-ned
 	@printf "\n${GREEN}## Build the NED package\n${NC}"
@@ -58,6 +60,8 @@ cdm:
 	mkdir nc-ned
 	cp nc-ned-yang/example-serial@2020-02-27.yang nc-ned
 	cp nc-ned-yang/router@2022-01-25.yang.cdm nc-ned/router@2022-01-25.yang
+	cp nc-ned-yang/ietf-*.yang nc-ned
+	cp nc-ned-yang/tailf-*.yang nc-ned
 	ncs-make-package --verbose --no-java --no-python --no-test --dest packages/router-new --package-version 1.1 --netconf-ned nc-ned router
 	rm -rf nc-ned
 	diff -u packages/router/src/yang/router@2020-09-18.yang packages/router-new/src/yang/router@2022-01-25.yang || :

@@ -247,7 +247,7 @@ def main(args, runid):
     # the device configuration.
     DD_DATA = {"dev-delay": args.dev_delay}
     T3S_DATA = {"dev-settings": [DD_DATA]}
-    INPUT_DATA = {"cfs-t3:cfs-t3s": [T3S_DATA]}
+    INPUT_DATA = {"data": {"cfs-t3:cfs-t3s": [T3S_DATA]}}
     PATH = '/data'
     print(f"{BOLD}PATCH " + BASE_URL + PATH + f"{ENDC}")
     print(f"{HEADER}" + json.dumps(INPUT_DATA, indent=2) + f"{ENDC}")
@@ -278,7 +278,7 @@ def main(args, runid):
     T3_DATA["ndtrans"] = args.ndtrans
     T3_DATA["run-id"] = runid
     T3S_DATA = {"t3-settings": [T3_DATA]}
-    INPUT_DATA = {"cfs-t3:cfs-t3s": [T3S_DATA]}
+    INPUT_DATA = {"data": {"cfs-t3:cfs-t3s": [T3S_DATA]}}
     if args.nocq:
         PATH = '/data'
     else:

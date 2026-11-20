@@ -1,4 +1,5 @@
 include $(NCS_DIR)/src/ncs/build/include.netsim.mk
+include $(NCS_DIR)/src/ncs/build/include.netsim-fxs.mk
 
 ## If you need additional init xml files, put them in
 ## the current directory, and they will be picked up here.
@@ -21,16 +22,11 @@ BUILTIN_FXS += ietf-netconf.fxs ietf-netconf-with-defaults.fxs
 FXS = $(filter-out $(BUILTIN_FXS), \
 	$(YANG_MODULES:../src/yang/%.yang=%.fxs))
 
-FLAGS = --yangpath ../src/yang
+# Preserve the old local rule behavior: this IOS XR model emits warnings.
+FXS_WERR =
+EXTRA_LINK_FLAGS += --yangpath ../src/yang
 
 all: $(FXS)
-
-
-%.fxs:  ../src/yang/%.yang
-	$(CONFDC) $(FLAGS) \
-          `ls ../src/yang/$*-ann.yang  > /dev/null 2>&1 && \
-              echo "-a ../src/yang/$*-ann.yang"` \
-          -c -o $@  $<
 
 
 # Invoked by netsim, who will sed substitute the %var% PORT variables

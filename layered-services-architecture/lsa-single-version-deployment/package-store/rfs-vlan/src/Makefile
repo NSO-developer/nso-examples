@@ -4,7 +4,11 @@ all: fxs
 # Include standard NCS examples build definitions and rules
 include $(NCS_DIR)/src/ncs/build/include.ncs.mk
 
-SRC  = $(wildcard yang/*.yang)
+NED_BUILTIN_YANG = $(addprefix yang/,\
+	ietf-inet-types.yang ietf-yang-types.yang \
+	tailf-cli-extensions.yang tailf-common.yang \
+	tailf-meta-extensions.yang)
+SRC = $(filter-out $(NED_BUILTIN_YANG),$(wildcard yang/*.yang))
 DIRS = ../load-dir
 FXS = $(SRC:yang/%.yang=../load-dir/%.fxs)
 

@@ -105,7 +105,7 @@ public class NtpServiceRFS  {
 
                 NavuLeaf changeNtpServerLeaf  =
                     deviceContainer.container("config").
-                    namespace("lb").container("lbConfig").
+                    prefix("lb").container("lbConfig").
                     container("system").
                     leaf("ntp-server");
 
@@ -116,7 +116,7 @@ public class NtpServiceRFS  {
 
                 NavuList serverlist = deviceContainer.
                     container("config").
-                    namespace("sys").container("host-settings").
+                    prefix("sys").container("host-settings").
                     container("ntp").list("server");
 
                 serverlist.sharedCreate(ntpServerIp.toString());

@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<config xmlns="http://tail-f.com/ns/config/1.0">
+  <sys xmlns="http://example.com/router">
+    <ntp>
+      <server>
+        <name>192.0.2.10</name>
+      </server>
+    </ntp>
+  </sys>
+</config>

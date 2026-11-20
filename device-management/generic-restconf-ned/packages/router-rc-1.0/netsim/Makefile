@@ -1,5 +1,5 @@
 EXTRA_FILES = scripts/archive-log
-include $(NCS_DIR)/src/ncs/build/include-netsim-ned-src.mk
+include $(NCS_DIR)/src/ncs/build/include-netsim-ned-netsim.mk
 
 # install and install-main-netsim are defined in the included makefile
 # anything that should be installed in addition - should be a target

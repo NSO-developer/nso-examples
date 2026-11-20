@@ -10,6 +10,7 @@ See the README file for more information
 import subprocess
 import json
 import argparse
+import time
 import os
 import requests
 
@@ -215,6 +216,16 @@ def ha_upgrade_demo(ip1, ip2):
     print(f"{bold}GET " + node1_url + path + f"{endc}")
     r = session.get(node1_url + path, headers=headers)
     print(r.text)
+
+    while True:
+        path = '/data/tailf-ncs:high-availability/status/mode'
+        print(f"{bold}GET " + node2_url + path + f"{endc}")
+        r = session.get(node2_url + path, headers=headers)
+        if "secondary" in r.text:
+            break
+        print(f"{header}#### Waiting for node 2 to assume secondary"
+              f" role...{endc}")
+        time.sleep(1)
 
     path = '/data/tailf-ncs:high-availability?content=nonconfig'
     print(f"{bold}GET " + node2_url + path + f"{endc}")

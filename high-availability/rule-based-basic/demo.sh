@@ -18,9 +18,7 @@ function usage()
 {
    printf "${GREEN}Example of a basic high availability setup with one primary"
    printf " and one secondary node\n\n"
-   printf "  -a  IP address for node 1. Default: 127.0.1.1\n"
-   printf "  -b  IP address for node 2. Default: 127.0.2.1\n"
-   printf "\nOn most Linux distributions the above default IP addresses are"
+   printf "On most Linux distributions the 127.0.0.0/8 IP addresses are"
    printf " configured for\nthe loopback interface by default. On MacOS the"
    printf " two unique IP addresses can be\ncreated using for example the ip"
    printf " or ifconfig command:\n\n"
@@ -32,32 +30,21 @@ function usage()
    printf "\$ sudo ifconfig lo0 -alias 127.0.2.1\n\n${NC}"
 }
 
-while getopts "a:b:h" OPTION; do
+while getopts "h" OPTION; do
     case "${OPTION}"
     in
-        a)  IP1="${OPTARG}";;
-        b)  IP2="${OPTARG}";;
         h)  usage; exit 0;;
         \?) echo "Invalid parameter"; usage; exit 1;;
     esac
 done
 
-set +u
-if [ -z "$IP1" ]; then
-    IP1="127.0.1.1"
-fi
-if [ -z "$IP2" ]; then
-    IP2="127.0.2.1"
-fi
-
 NODE1="NCS_IPC_PATH=/tmp/nso/nso-ipc1"
 NODE2="NCS_IPC_PATH=/tmp/nso/nso-ipc2"
-set -u
 
 ID=1
 printf "\n${PURPLE}##### Reset, setup, start node 1 & 2, and enable HA assuming start-up settings\n${NC}"
-NSO_IP1="$IP1" NSO_IP2="$IP2" make stop &> /dev/null
-NSO_IP1="$IP1" NSO_IP2="$IP2" make clean all start
+make stop &> /dev/null
+make clean all start
 
 printf "\n\n${PURPLE}##### Initial high-availability config for both nodes\n${NC}"
 env $NODE1 ncs_load -W -Fp -p /high-availability

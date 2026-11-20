@@ -37,7 +37,7 @@ public class CiscoDevice extends Device{
        NavuContainer interfaceContainer =
                NavuUtil.getInstanceIfExists(this.deviceContainer.
                                        container("config").
-                                       namespace("ios").
+                                       prefix("ios").
                                        container("interface").
                                        list(interfaceName),
                                        interfaceNumber,
@@ -67,7 +67,7 @@ public class CiscoDevice extends Device{
 
        NavuContainer aclContainer  =
            this.deviceContainer.container("config").
-           namespace("ios").container("ip").
+           prefix("ios").container("ip").
            container("access-list").
            container("extended").
            list("ext-named-acl").sharedCreate(fwName);

@@ -1,0 +1,9 @@
+ncs.conf.bak
+ncs-cdb
+netsim
+logs
+state
+README.ncs
+README.netsim
+packages/
+bin

@@ -33,7 +33,7 @@ public class JuniperDevice extends Device {
         }
         NavuContainer interfaceContainer =
             this.deviceContainer.container("config").
-                namespace("junos").container("configuration").
+                prefix("junos").container("configuration").
                 container("interfaces").
                 list("interface").elem(interfaceName);
 
@@ -59,7 +59,7 @@ public class JuniperDevice extends Device {
         NavuList rules = sContainer.list("rule");
         NavuContainer aclContainer  =
             deviceContainer.container("config").
-            namespace("junos").container("configuration").
+            prefix("junos").container("configuration").
             container("firewall").
             list("filter").sharedCreate(fwName);
 

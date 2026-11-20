@@ -81,11 +81,11 @@ public class HaActionCb {
             }
 
             if (n1val.equals(new ConfBuf(nodeName))) {
-                // I am n1
+                LOGGER.info("I am node1");
                 n1 = true;
                 n2 = false;
             } else if (n2val.equals(new ConfBuf(nodeName))) {
-                // I am n2
+                LOGGER.info("I am node2");
                 n2 = true;
                 n1 = false;
             } else {

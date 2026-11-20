@@ -1,10 +1,5 @@
 include $(NCS_DIR)/src/ncs/build/include.netsim.mk
-
-all:
-	$(MAKE) $(FXS) interfaces.h \
-	interface_stats \
-	notifier_builtin_replay_store \
-	notifier_by_action
+include $(NCS_DIR)/src/ncs/build/include.netsim-fxs.mk
 
 XML = $(wildcard *.xml)
 XML += $(CONFD_DIR)/var/confd/cdb/aaa_init.xml
@@ -16,28 +11,33 @@ YANG =  ../src/yang/interfaces@2009-12-06.yang \
 FXS = $(YANG:../src/yang/%.yang=%.fxs)
 FXS += interfaces.fxs
 
-FILES = confd.conf.netsim  \
-        interface_stats \
-	notifier_builtin_replay_store \
-	notifier_by_action
+BIN_FILES := interface_stats \
+      notifier_builtin_replay_store \
+      notifier_by_action
+
+FILES := confd.conf.netsim $(BIN_FILES)
+
+all: $(FXS) interfaces.h $(BIN_FILES)
 
 interfaces.fxs:	../src/yang/interfaces@2009-12-06.yang
 	$(CONFDC) --fail-on-warnings $(EXTRA_LINK_FLAGS) -c -o $@  $<
-%.fxs:	../src/yang/%.yang
-	$(CONFDC) --fail-on-warnings $(EXTRA_LINK_FLAGS) -c -o $@  $<
 
-interface_stats: interface_stats.o
-	$(CC) interface_stats.o $(LIBS) $(CFLAGS) -o $@
-notifier_builtin_replay_store: notif.h notifier_builtin_replay_store.o
-	$(CC) notifier_builtin_replay_store.o $(LIBS) $(CFLAGS) -o $@
-notifier_by_action: notifctrl.h notifier_by_action.o
-	$(CC) notifier_by_action.o $(LIBS) $(CFLAGS) -o $@
+interface_stats.o: interfaces.h
+
+notifier_builtin_replay_store.o: notif.h
+
+notifier_by_action.o: notif.h notifctrl.h
+
+$(BIN_FILES): %: %.o
+	$(CC) $< $(LIBS) $(CFLAGS) -o $@
 
 ## Invoked by netsim, who will sed substitute the %var% PORT variables
 ## in the .netsim files
 install:
 	@if [ -z "$${DEST_DIR}" ]; then echo "No DEST_DIR  var"; exit 1; fi
-	@if [ ! -d "$${DEST_DIR}" ]; then "echo No DEST_DIR"; exit 1; fi
+	@if [ ! -d "$${DEST_DIR}" ]; then \
+		echo "No DEST_DIR directory: $${DEST_DIR}"; exit 1;\
+	fi
 	mkdir -p $${DEST_DIR}/cdb
 	mkdir -p $${DEST_DIR}/logs
 	cp -f $(XML) $${DEST_DIR}/cdb
@@ -48,5 +48,5 @@ install:
 
 
 clean:	
-	@rm -f interface_stats notifier_builtin_replay_store notifier_by_action
+	@rm -f $(BIN_FILES)
 	@rm -f *.h *.o *.fxs

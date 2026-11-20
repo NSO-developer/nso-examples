@@ -1,0 +1,10 @@
+<ncs-package xmlns="http://tail-f.com/ns/ncs-packages">
+  <name>hardening-checks</name>
+  <package-version>1.0</package-version>
+  <description>Reusable XML compliance checks for router hardening</description>
+  <ncs-min-version>6.7.2</ncs-min-version>
+
+  <supported-ned-id-match>cisco-ios-netsim-cli-1\.0:cisco-ios-netsim-cli-1\.0</supported-ned-id-match>
+  <supported-ned-id-match>cisco-iosxr-netsim-(cli|nc)-1\.0:cisco-iosxr-netsim-(cli|nc)-1\.0</supported-ned-id-match>
+  <supported-ned-id-match>router-nc-1\.[01]:router-nc-1\.[01]</supported-ned-id-match>
+</ncs-package>

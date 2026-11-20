@@ -44,7 +44,7 @@ def setup_tracing(session, runid):
     D_DATA["enabled"] = True
     T_DATA = {}
     T_DATA["trace"] = [D_DATA]
-    INPUT_DATA = {"tailf-progress:progress": T_DATA}
+    INPUT_DATA = {"data": {"tailf-progress:progress": T_DATA}}
 
     PATH = '/data?unhide=debug'
     print(f"{BOLD}PATCH " + BASE_URL + PATH + f"{ENDC}")
@@ -61,7 +61,7 @@ def disable_tracing(session):
     D_DATA["enabled"] = False
     T_DATA = {}
     T_DATA["trace"] = [D_DATA]
-    INPUT_DATA = {"tailf-progress:progress": T_DATA}
+    INPUT_DATA = {"data": {"tailf-progress:progress": T_DATA}}
 
     PATH = '/data?unhide=debug'
     print(f"{BOLD}PATCH " + BASE_URL + PATH + f"{ENDC}")
@@ -124,7 +124,7 @@ def main(args, runid):
         CQ_SETTINGS["sync"] = ""
         CQ_DATA = {"commit-queue": [CQ_SETTINGS]}
         GS_DATA = {"global-settings": [CQ_DATA]}
-        INPUT_DATA = {"tailf-ncs:devices": [GS_DATA]}
+        INPUT_DATA = {"data": {"tailf-ncs:devices": [GS_DATA]}}
         PATH = '/data'
         print(f"{BOLD}PATCH " + BASE_URL + PATH + f"{ENDC}")
         print(f"{HEADER}" + json.dumps(INPUT_DATA, indent=2) + f"{ENDC}")
@@ -139,7 +139,7 @@ def main(args, runid):
     # the device configuration.
     DD_DATA = {"dev-delay": args.dev_delay}
     T3S_DATA = {"dev-settings": [DD_DATA]}
-    INPUT_DATA = {"cfs-t3:cfs-t3s": [T3S_DATA]}
+    INPUT_DATA = {"data": {"cfs-t3:cfs-t3s": [T3S_DATA]}}
     PATH = '/data'
     print(f"{BOLD}PATCH " + BASE_URL + PATH + f"{ENDC}")
     print(f"{HEADER}" + json.dumps(INPUT_DATA, indent=2) + f"{ENDC}")
@@ -169,7 +169,7 @@ def main(args, runid):
     T3_DATA["ndtrans"] = args.ndtrans
     T3_DATA["run-id"] = runid
     T3S_DATA = {"t3-settings": [T3_DATA]}
-    INPUT_DATA = {"cfs-t3:cfs-t3s": [T3S_DATA]}
+    INPUT_DATA = {"data": {"cfs-t3:cfs-t3s": [T3S_DATA]}}
     PATH = '/data'
     print(f"{BOLD}PATCH " + BASE_URL + PATH + f"{ENDC}")
     print(f"{HEADER}" + json.dumps(INPUT_DATA, indent=2) + f"{ENDC}")

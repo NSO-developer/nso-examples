@@ -54,7 +54,7 @@ def setup_tracing():
     # D_DATA["filter"] = {"context": "rest"}
     T_DATA = {}
     T_DATA["trace"] = [D_DATA]
-    INPUT_DATA = {"tailf-progress:progress": T_DATA}
+    INPUT_DATA = {"data": {"tailf-progress:progress": T_DATA}}
 
     PATH = '/data?unhide=debug'
     print(f"{BOLD}PATCH " + BASE_URL + PATH + f"{ENDC}")
@@ -73,7 +73,7 @@ def disable_tracing():
     D_DATA["enabled"] = False
     T_DATA = {}
     T_DATA["trace"] = [D_DATA]
-    INPUT_DATA = {"tailf-progress:progress": T_DATA}
+    INPUT_DATA = {"data": {"tailf-progress:progress": T_DATA}}
 
     PATH = '/data?unhide=debug'
     print(f"{BOLD}PATCH " + BASE_URL + PATH + f"{ENDC}")
@@ -94,7 +94,7 @@ def test(cqparam, result_q, run_id, i):
         T3_DATA["id"] = f"{i}"
         T3_DATA["value"] = f"{i}-{run_id}"
         T3S_DATA = {"t3": [T3_DATA]}
-        INPUT_DATA = {"t3:t3s": [T3S_DATA]}
+        INPUT_DATA = {"data": {"t3:t3s": [T3S_DATA]}}
 
         PATH = f'/data{cqparam}'
         print(f"{BOLD}PATCH " + BASE_URL + PATH + f"{ENDC} id: {i}"
@@ -273,7 +273,7 @@ if __name__ == '__main__':
     # Set number of devices a transaction configures
     DEV_DATA = {"ndtrans": args.ndtrans}
     T3S_DATA = {"t3-settings": [DEV_DATA]}
-    INPUT_DATA = {"t3:t3s": [T3S_DATA]}
+    INPUT_DATA = {"data": {"t3:t3s": [T3S_DATA]}}
     PATH = '/data'
     print(f"{BOLD}PATCH " + BASE_URL + PATH + f"{ENDC}")
     print(f"{HEADER}" + json.dumps(INPUT_DATA, indent=2) + f"{ENDC}")
@@ -285,7 +285,7 @@ if __name__ == '__main__':
     # One "work" item equals 1s of CPU time.
     NW_DATA = {"nwork": args.nwork}
     T3S_DATA = {"t3-settings": [NW_DATA]}
-    INPUT_DATA = {"t3:t3s": [T3S_DATA]}
+    INPUT_DATA = {"data": {"t3:t3s": [T3S_DATA]}}
     PATH = '/data'
     print(f"{BOLD}PATCH " + BASE_URL + PATH + f"{ENDC}")
     print(f"{HEADER}" + json.dumps(INPUT_DATA, indent=2) + f"{ENDC}")
@@ -298,7 +298,7 @@ if __name__ == '__main__':
     # device configuration.
     DD_DATA = {"dev-delay": args.ddelay}
     T3S_DATA = {"dev-settings": [DD_DATA]}
-    INPUT_DATA = {"t3:t3s": [T3S_DATA]}
+    INPUT_DATA = {"data": {"t3:t3s": [T3S_DATA]}}
     PATH = '/data'
     print(f"{BOLD}PATCH " + BASE_URL + PATH + f"{ENDC}")
     print(f"{HEADER}" + json.dumps(INPUT_DATA, indent=2) + f"{ENDC}")

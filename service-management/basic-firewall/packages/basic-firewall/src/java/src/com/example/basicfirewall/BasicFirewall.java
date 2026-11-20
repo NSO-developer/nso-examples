@@ -27,7 +27,7 @@ public class BasicFirewall  {
             NavuList interfaceList =
                 root.container("services").
                 container("properties").
-                namespace("bfw").container("basic-firewall").
+                prefix("bfw").container("basic-firewall").
                 list("firewall-interface");
 
             if (sContainer.leaf("firewall-device-group").exists() ) {

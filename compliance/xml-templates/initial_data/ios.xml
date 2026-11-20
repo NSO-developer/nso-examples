@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<config xmlns="http://tail-f.com/ns/config/1.0">
+  <interface xmlns="urn:ios">
+    <GigabitEthernet>
+      <name>0/1</name>
+    </GigabitEthernet>
+    <GigabitEthernet>
+      <name>0/2</name>
+    </GigabitEthernet>
+  </interface>
+</config>

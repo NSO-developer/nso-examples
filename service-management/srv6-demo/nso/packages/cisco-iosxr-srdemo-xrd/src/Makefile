@@ -4,45 +4,23 @@ all: fxs javac
 include $(NCS_DIR)/src/ncs/build/include.ncs.mk
 include package.mk
 
-
 JDIR = java/src/$(shell echo $(JAVA_PACKAGE) | sed -e 's|\.|/|g')
 SRC = $(wildcard yang/*.yang)
 NFXS = ncsc-out/modules/fxs
 FXS = $(SRC:yang/%.yang=$(NFXS)/%.fxs)
 DIRS = ncsc-out ../load-dir
 DIRS += ../shared-jar ../private-jar $(JDIR)
+NED_ID_ARG = $(shell [ -x $(NCS_DIR)/support/ned-ncs-ned-id-arg ] && \
+               $(NCS_DIR)/support/ned-ncs-ned-id-arg package-meta-data.xml.in)
 
+DEV_TYPE := cli-ned
+NCSC_EXTRA_FLAGS += --ncs-compilation-workers system
 
-fxs: ncsc-out/.done
-.PHONY: fxs
+include $(NCS_DIR)/src/ncs/build/include.ncs-pkg.mk
 
-ncsc-out/.done:	$(SRC) $(DIRS) ../package-meta-data.xml
-	$(NCSC) --ncs-compile-bundle yang \
-	    --ncs-device-type cli-ned \
-	    --ncs-device-dir ncsc-out \
-	    `$${NCS_DIR}/support/ned-ncs-ned-id-arg package-meta-data.xml.in` \
-	    $(NCSC_EXTRA_FLAGS)
-	cp ncsc-out/modules/fxs/*.fxs ../load-dir
-	touch $@
+javac: $(JDIR)/CliNed.java
 
-$(DIRS):
-	mkdir -p $@
-
-../package-meta-data.xml: package-meta-data.xml.in
-	rm -f $@
-	${NCS_DIR}/support/ned-make-package-meta-data $<
-	chmod -w $@
-
-package-meta-data.xml.in: package-meta-data.in.xml
-	sed -e 's|PACKAGE_NAME|$(PACKAGE_NAME)|g' \
-		-e 's|JAVA_PACKAGE|$(JAVA_PACKAGE)|g' $< > $@
-
-javac: $(DIRS) $(JDIR)/CliNed.java
-	cd java && ant -q all
-.PHONY: javac
-
-$(JDIR)/CliNed.java: CliNed.java.in
-	mkdir -p $(dir $@)
+$(JDIR)/CliNed.java: CliNed.java.in | $(DIRS)
 	echo 'package $(JAVA_PACKAGE);' > $@
 	cat CliNed.java.in >> $@
 
@@ -50,9 +28,8 @@ netsim:
 	$(MAKE) -C ../netsim all
 .PHONY: netsim
 
-clean:
-	rm -rf $(DIRS)
-	rm -f ../package-meta-data.xml package-meta-data.xml.in
+local-clean:
 	rm -f $(PACKAGE_NAME)*.yang
-	cd java && ant -q clean || true
-.PHONY: clean
+.PHONY: local-clean
+
+clean: local-clean

@@ -10,10 +10,12 @@ netsim/
 # Ignore entire package directories and generated/build subfolders
 packages/cisco-ios-netsim-cli-1.0
 packages/cisco-iosxr-netsim-cli-1.0
-packages/esc/netsim/
-packages/esc/
-packages/l3vpn/src/java/src/
-packages/vm-manager/src/java/src/
+packages/**/netsim/
+packages/**/load-dir/
+packages/**/src/java/src/
+packages/**/src/ncsc-out/
+packages/**/package-meta-data.xml
+packages/esc/src/*.yang
 
 # Ignore state directory
 state/

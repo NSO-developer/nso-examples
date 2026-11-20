@@ -149,6 +149,8 @@ def process_event(port, event_sock, mask, confirm_sync=False):
             print_syslog("jsonrpc", event_dict['syslog'])
         elif event_type & events.NOTIF_WEBUI:
             print_syslog("webui", event_dict['syslog'])
+        elif event_type & events.NOTIF_RESTCONF:
+            print_syslog("restconf", event_dict['syslog'])
         elif event_type & events.NOTIF_WEBUI:
             print_syslog("takeover_syslog:", event_dict['syslog'])
         elif event_type & events.NOTIF_SNMPA:
@@ -548,20 +550,20 @@ def process_event(port, event_sock, mask, confirm_sync=False):
     return event_dict
 
 
-def loop(port, listener, mask, non_interactive=False, confirm_sync=False):
+def loop(port, event_sock, mask, non_interactive=False, confirm_sync=False):
     """
     Waiting for events
     """
     if non_interactive:
-        rlist = [listener]
+        rlist = [event_sock]
     else:
-        rlist = [listener, sys.stdin]
+        rlist = [event_sock, sys.stdin]
 
     while True:
         (readables, _, _) = select.select(rlist, [], [])
         for readable in readables:
-            if readable == listener:
-                process_event(port, listener, mask, confirm_sync)
+            if readable == event_sock:
+                process_event(port, event_sock, mask, confirm_sync)
             if readable == sys.stdin:
                 user_input = sys.stdin.readline().rstrip()
                 if user_input == "exit":
@@ -624,6 +626,7 @@ def run(args):
                 events.NOTIF_NETCONF |
                 events.NOTIF_JSONRPC |
                 events.NOTIF_WEBUI |
+                events.NOTIF_RESTCONF |
                 events.NOTIF_TAKEOVER_SYSLOG |
                 events.NOTIF_SNMPA |
                 events.NOTIF_USER_SESSION |
@@ -656,6 +659,8 @@ def run(args):
         mask |= events.NOTIF_HA_INFO_SYNC
     if args.system_going_down:
         mask |= events.NOTIF_SYSTEM_GOING_DOWN
+    if args.restconf:
+        mask |= events.NOTIF_RESTCONF
 
     if args.progress_verbosity == "verbose":
         progress_verbosity = _ncs.VERBOSITY_VERBOSE
@@ -738,6 +743,8 @@ if __name__ == "__main__":
                         help='JSON-RPC log events')
     parser.add_argument('-W', '--webui', action='store_true',
                         help='WebUI log events')
+    parser.add_argument('--restconf', action='store_true',
+                        help='RESTCONF log events')
     parser.add_argument('-t', '--takeover-syslog', action='store_true',
                         help='Stop NSO syslogging')
     parser.add_argument('-S', '--snmpa', action='store_true',

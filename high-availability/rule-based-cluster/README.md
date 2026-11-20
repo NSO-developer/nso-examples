@@ -22,8 +22,8 @@ interface. Run it by typing:
 
 See the Python pip `requirements.txt` file for the required Python packages.
 
-This example requires unique IP addresses for the three NSO nodes and
-non-default IP addresses can be set in the` Makefile` and `n*.config/ha.conf`:
+This example requires unique IP addresses for the NSO nodes and non-default
+IP addresses can be set manually in the `Makefile` and `n*.config/ha.conf`:
 
     Default IP address for node 1: 127.0.1.1
     Default IP address for node 2: 127.0.2.1
