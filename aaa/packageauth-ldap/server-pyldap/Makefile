@@ -3,8 +3,8 @@ all: ldapvenv/.ready
 
 ldapvenv/.ready:
 	python3 -m venv ldapvenv
-	ldapvenv/bin/pip $(PIP_OPTS) install pip --upgrade
-	ldapvenv/bin/pip $(PIP_OPTS) install -r requirements.txt
+	env -u LD_LIBRARY_PATH ldapvenv/bin/pip $(PIP_OPTS) install pip --upgrade
+	env -u LD_LIBRARY_PATH ldapvenv/bin/pip $(PIP_OPTS) install -r requirements.txt
 	@touch $@
 
 .PHONY: start

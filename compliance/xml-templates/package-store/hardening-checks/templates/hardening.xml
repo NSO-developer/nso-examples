@@ -1,0 +1,57 @@
+<compliance-template xmlns="http://tail-f.com/ns/config/1.0"
+                     name="hardening-baseline">
+  <devices xmlns="http://tail-f.com/ns/ncs">
+    <device>
+      <name>{$DEVICE}</name>
+      <config>
+        <?if-ned-id cisco-ios-netsim-cli-1.0:cisco-ios-netsim-cli-1.0?>
+        <line xmlns="urn:ios">
+          <console tags="allow-empty">
+            <first>0</first>
+            <exec-timeout>
+              <minutes>0</minutes>
+            </exec-timeout>
+            <local-authentication>
+              <login>
+                <authentication>default</authentication>
+              </login>
+            </local-authentication>
+          </console>
+        </line>
+        <interface xmlns="urn:ios">
+          <?set interface_count = {count(./GigabitEthernet)}?>
+          <?set protected_count = {count(./GigabitEthernet[ip/unreachables = 'false'])}?>
+          <?assert {$interface_count = $protected_count}
+           ICMP unreachables must be disabled for all GigabitEthernet interfaces?>
+        </interface>
+        <?elif-ned-id cisco-iosxr-netsim-cli-1.0:cisco-iosxr-netsim-cli-1.0 cisco-iosxr-netsim-nc-1.0:cisco-iosxr-netsim-nc-1.0?>
+        <clock xmlns="http://tail-f.com/ned/cisco-ios-xr">
+          <timezone>
+            <zone>CET</zone>
+            <hours-offset>1</hours-offset>
+          </timezone>
+        </clock>
+        <mpls xmlns="http://tail-f.com/ned/cisco-ios-xr">
+          <ip-ttl-propagate>
+            <disable/>
+          </ip-ttl-propagate>
+        </mpls>
+        <interface xmlns="http://tail-f.com/ned/cisco-ios-xr">
+          <?set physical_count = {count(./TenGigE | ./GigabitEthernet)}?>
+          <?set shutdown_count = {count(./TenGigE[shutdown] | ./GigabitEthernet[shutdown])}?>
+          <?assert {$physical_count = $shutdown_count}
+           Every unused physical IOS XR interface must be administratively shut down?>
+        </interface>
+        <?elif-ned-id router-nc-1.0:router-nc-1.0 router-nc-1.1:router-nc-1.1?>
+        <sys xmlns="http://example.com/router">
+          <ntp>
+            <?set ntp_count = {count(./server)}?>
+            <?assert {$ntp_count >= 2}
+             The router must have at least two NTP servers configured?>
+          </ntp>
+        </sys>
+        <?end?>
+      </config>
+    </device>
+  </devices>
+</compliance-template>

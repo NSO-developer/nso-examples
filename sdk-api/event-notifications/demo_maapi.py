@@ -291,7 +291,7 @@ module dummy-service {
     ssh_dir = Path("nso-rundir/netsim/d/d1/ssh")
     for key in ssh_dir.glob("ssh_host_*"):
         key.unlink()
-    run(["ssh-keygen", "-m", "PEM", "-t", "ed25519", "-N", "",
+    run(["ssh-keygen", "-t", "ed25519", "-N", "",
          "-f", "ssh_host_ed25519_key"], cwd=ssh_dir)
 
 

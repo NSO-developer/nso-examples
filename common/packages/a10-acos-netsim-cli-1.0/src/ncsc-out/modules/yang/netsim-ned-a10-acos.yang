@@ -36604,6 +36604,48 @@ module netsim-ned-a10-acos {
         }
       }
     }
+    container rpc-slb-ssl-load {
+      tailf:ncs-device-type "cli-ned";
+      tailf:display-when "not(../../ncs:module) or ../../ncs:module[ncs:name='netsim-ned-a10-acos']";
+      tailf:action slb-ssl-load {
+        tailf:actionpoint ncsproxy {
+          tailf:internal;
+        }
+        input {
+          leaf-list args {
+            tailf:cli-drop-node-name;
+            tailf:cli-flat-list-syntax;
+            type string;
+          }
+        }
+        output {
+          leaf result {
+            type string;
+          }
+        }
+      }
+    }
+    container rpc-backup {
+      tailf:ncs-device-type "cli-ned";
+      tailf:display-when "not(../../ncs:module) or ../../ncs:module[ncs:name='netsim-ned-a10-acos']";
+      tailf:action backup {
+        tailf:actionpoint ncsproxy {
+          tailf:internal;
+        }
+        input {
+          leaf-list args {
+            tailf:cli-drop-node-name;
+            tailf:cli-flat-list-syntax;
+            type string;
+          }
+        }
+        output {
+          leaf result {
+            type string;
+          }
+        }
+      }
+    }
   }
   augment "/ncs:devices/ncs:device-group/ncs:ned-id/ncs:rpc" {
     container rpc-slb-ssl-delete {
@@ -36637,31 +36679,6 @@ module netsim-ned-a10-acos {
         }
       }
     }
-  }
-  augment "/ncs:devices/ncs:device/ncs:rpc" {
-    container rpc-slb-ssl-load {
-      tailf:ncs-device-type "cli-ned";
-      tailf:display-when "not(../../ncs:module) or ../../ncs:module[ncs:name='netsim-ned-a10-acos']";
-      tailf:action slb-ssl-load {
-        tailf:actionpoint ncsproxy {
-          tailf:internal;
-        }
-        input {
-          leaf-list args {
-            tailf:cli-drop-node-name;
-            tailf:cli-flat-list-syntax;
-            type string;
-          }
-        }
-        output {
-          leaf result {
-            type string;
-          }
-        }
-      }
-    }
-  }
-  augment "/ncs:devices/ncs:device-group/ncs:ned-id/ncs:rpc" {
     container rpc-slb-ssl-load {
       tailf:ncs-device-type "cli-ned";
       tailf:display-when "../../ncs:id = 'a10-acos-netsim-cli-1.0:a10-acos-netsim-cli-1.0'";
@@ -36693,31 +36710,6 @@ module netsim-ned-a10-acos {
         }
       }
     }
-  }
-  augment "/ncs:devices/ncs:device/ncs:rpc" {
-    container rpc-backup {
-      tailf:ncs-device-type "cli-ned";
-      tailf:display-when "not(../../ncs:module) or ../../ncs:module[ncs:name='netsim-ned-a10-acos']";
-      tailf:action backup {
-        tailf:actionpoint ncsproxy {
-          tailf:internal;
-        }
-        input {
-          leaf-list args {
-            tailf:cli-drop-node-name;
-            tailf:cli-flat-list-syntax;
-            type string;
-          }
-        }
-        output {
-          leaf result {
-            type string;
-          }
-        }
-      }
-    }
-  }
-  augment "/ncs:devices/ncs:device-group/ncs:ned-id/ncs:rpc" {
     container rpc-backup {
       tailf:ncs-device-type "cli-ned";
       tailf:display-when "../../ncs:id = 'a10-acos-netsim-cli-1.0:a10-acos-netsim-cli-1.0'";

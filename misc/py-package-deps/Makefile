@@ -3,11 +3,11 @@ all:
 
 pyvenv:
 	python3 -m venv $@
-	$@/bin/pip install -r packages/cowlog/python/requirements.txt
+	env -u LD_LIBRARY_PATH $@/bin/pip install -r packages/cowlog/python/requirements.txt
 	echo "./$@" > packages/cowlog/python/use_venv
 
 cowlog-deps:
-	python3 -m pip install --target packages/cowlog/python/ -r packages/cowlog/python/requirements.txt
+	env -u LD_LIBRARY_PATH python3 -m pip install --target packages/cowlog/python/ -r packages/cowlog/python/requirements.txt
 
 clean:
 	for f in packages/*/src; do \

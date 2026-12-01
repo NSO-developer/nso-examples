@@ -54,10 +54,10 @@ public class router extends ConfNamespace {
     public static final String _selector_ = "selector";
     public static final int    _flag = 2035937176;
     public static final String _flag_ = "flag";
-    public static final int    _admin_state = 1519849494;
-    public static final String _admin_state_ = "admin-state";
     public static final int    _negate = 724559905;
     public static final String _negate_ = "negate";
+    public static final int    _admin_state = 1519849494;
+    public static final String _admin_state_ = "admin-state";
     public static final int    _restrict = 182285917;
     public static final String _restrict_ = "restrict";
     public static final int    _state = 630973766;
@@ -128,10 +128,10 @@ public class router extends ConfNamespace {
     public static final String _route_ = "route";
     public static final int    _offset = 1966490361;
     public static final String _offset_ = "offset";
-    public static final int    _arp = 2115159070;
-    public static final String _arp_ = "arp";
     public static final int    _archive_path = 1927359332;
     public static final String _archive_path_ = "archive-path";
+    public static final int    _arp = 2115159070;
+    public static final String _arp_ = "arp";
     public static final int    _facility = 419851720;
     public static final String _facility_ = "facility";
     public static final int    _unit = 1638458042;

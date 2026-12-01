@@ -13,12 +13,12 @@ ncs-run/.ready: aaa.conf pyvenv/.ready
 	@touch $@
 
 jwt: pyvenv/.ready
-	pyvenv/bin/python mkjwt.py < jwt.txt > jwt
+	env -u LD_LIBRARY_PATH pyvenv/bin/python mkjwt.py < jwt.txt > jwt
 
 pyvenv/.ready:
 	python3 -m venv pyvenv
-	pyvenv/bin/pip $(PIP_OPTS) install pip --upgrade
-	pyvenv/bin/pip $(PIP_OPTS) install -r requirements.txt
+	env -u LD_LIBRARY_PATH pyvenv/bin/pip $(PIP_OPTS) install pip --upgrade
+	env -u LD_LIBRARY_PATH pyvenv/bin/pip $(PIP_OPTS) install -r requirements.txt
 	@touch $@
 
 start:

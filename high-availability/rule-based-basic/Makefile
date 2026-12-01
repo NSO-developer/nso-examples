@@ -13,7 +13,7 @@ node%/.ready: packages/.ready
 	../ca/create-cert n$* 127.0.$*.1 ::1 || true
 	../ca/export-cert n$* node$*/ha-tls
 	# Copy node-specific config to the ncs.conf.d directory
-	cp -rv n$*.config node$*/ncs.conf.d
+	cp -rv n$*.config/* node$*/ncs.conf.d
 	# Tweak ncs.conf to make example behave nicely
 	# (optional, because instances share the same host)
 	../common/reconfigure node$*/ncs.conf $*
